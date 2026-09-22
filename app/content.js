@@ -123,7 +123,16 @@ export const experiments = [
     "image": "https://portal.raidguild.org/api/media/file/proxy-collapse-900x507.jpg",
     "href": "https://raidguild-comix.up.railway.app/",
     "action": "Explore RaidGuild Comix"
-  }
+  },
+  {
+    id: 'lunar-republic',
+    title: 'Lunar Republic',
+    category: 'games',
+    image: '/experiments/lunar-republic.png',
+    href: 'https://portal-artifacts-production.up.railway.app/lunar-republic/',
+    description: 'A stylized lunar catapult game with allied cities, freight, upgrades, and a landscape that changes as you play.',
+    action: 'Play Lunar Republic',
+  },
 ];
 
 
