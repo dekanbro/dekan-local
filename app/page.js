@@ -28,7 +28,7 @@ export default function Home() {
           </div>
           <nav className="index" aria-label="On this page">
             <p className="eyebrow">A few places to start</p>
-            {sections.map(section => <a key={section.id} href={`#${section.id}`}><span>{section.number}</span>{section.id === 'experiments' ? 'Experiments' : section.id === 'projects' ? 'Highlighted work' : section.label}<span aria-hidden="true">↓</span></a>)}
+            {sections.map(section => <a key={section.id} href={`#${section.id}`}><span>{section.number}</span>{section.title}<span aria-hidden="true">↓</span></a>)}
           </nav>
           <p className="small-note">Rooted in Chaffee County.<br />Connected a little further afield.</p>
         </aside>

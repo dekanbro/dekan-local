@@ -255,3 +255,35 @@ footer a:hover, .header-contact:hover { text-decoration: underline; text-underli
 .gallery-row { display: grid; gap: 10px; min-width: 0; transition: grid-template-columns 440ms cubic-bezier(.2,.82,.2,1); }
 
 .stable-gallery .elastic-card.is-thumbnail { transition: flex-basis 440ms cubic-bezier(.2,.82,.2,1), box-shadow 350ms ease; }
+
+/* Touch layouts use a readable single card per row and do not rely on hover. */
+.gallery-hint-touch { display: none; }
+@media (hover: none), (pointer: coarse) {
+  .gallery-hint-hover { display: none; }
+  .gallery-hint-touch { display: inline; }
+  .stable-gallery .elastic-trigger:hover .elastic-visual img { transform: none; }
+}
+@media (max-width: 700px) {
+  .layout { padding: 28px 20px 44px; }
+  .masthead { padding: 16px 20px; }
+  .top-layout { margin-bottom: 36px; }
+  .intro { margin-bottom: 38px; }
+  .hero-panel { padding: 16px 16px 32px; margin: -16px -16px 0; }
+  .hero-panel .eyebrow { margin-bottom: 18px; }
+  h1 { font-size: clamp(3.45rem, 14vw, 5rem); margin-bottom: 24px; }
+  .portrait-frame { width: 160px; margin-bottom: 22px; }
+  .bio { font-size: 1.125rem; }
+  .intro-detail { margin-bottom: 22px; }
+  .index { margin-top: 24px; }
+  .index a { min-height: 44px; }
+  .local-column .local-projects { margin-top: 32px; }
+  .sections > .directory-section { margin-bottom: 42px; }
+  .section-web3-ai { margin-inline: -8px; padding: 24px 8px; }
+  .gallery-row { grid-template-columns: minmax(0, 1fr) !important; }
+  .compact-gallery .elastic-card { height: 220px; }
+  .gallery-guide { font-size: .8125rem; }
+  .gallery-back { min-height: 44px; padding: 10px 0; }
+  .selection-gallery .gallery-thumbnails { -webkit-overflow-scrolling: touch; }
+  .contact-form input, .contact-form textarea { font-size: 16px; }
+  footer { padding-inline: 20px; }
+}

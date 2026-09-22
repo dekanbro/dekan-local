@@ -13,11 +13,16 @@ export default function Experiments({ items = experiments, compact = false, gall
   const hoverZones = useRef([]);
   const [columns, setColumns] = useState(compact ? 2 : 3);
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 900px)');
-    const update = () => setColumns(compact || media.matches ? 2 : 3);
+    const phone = window.matchMedia('(max-width: 700px)');
+    const tablet = window.matchMedia('(max-width: 900px)');
+    const update = () => setColumns(phone.matches ? 1 : compact || tablet.matches ? 2 : 3);
     update();
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
+    phone.addEventListener('change', update);
+    tablet.addEventListener('change', update);
+    return () => {
+      phone.removeEventListener('change', update);
+      tablet.removeEventListener('change', update);
+    };
   }, [compact]);
   const grid = useRef(null);
   const before = useRef(new Map());
@@ -90,7 +95,7 @@ export default function Experiments({ items = experiments, compact = false, gall
         <div className="elastic-detail-copy"><p className="work-role">{String(index + 1).padStart(2, '0')} / {item.category}</p><h3>{item.title}</h3><p>{item.description}</p>
           <a href={item.href || `${origin}/${item.id}/`} target="_blank" rel="noopener noreferrer">{item.action} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a><span className="experiment-destination">Opens in a new tab</span>
         </div>
-      </div> : <button type="button" className="elastic-trigger" aria-expanded="false" aria-label={`${thumbnail ? 'View' : 'Unfold'} ${item.title}: ${item.category}`} onFocus={() => setPeek(item.id)} onBlur={() => setPeek(null)} onClick={() => open(item.id)}>
+      </div> : <button type="button" className="elastic-trigger" aria-expanded="false" aria-label={`${thumbnail ? 'View' : 'Unfold'} ${item.title}: ${item.category}`} onFocus={() => { if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setPeek(item.id); }} onBlur={() => setPeek(null)} onClick={() => open(item.id)}>
         <span className="elastic-visual"><img src={screenshot} alt="" width="1280" height="720" loading="lazy" />{!thumbnail && <span className="elastic-open" aria-hidden="true">+</span>}</span>
         <span className="elastic-caption"><span><span className="elastic-title">{item.title}</span>{!thumbnail && <span className="elastic-category">{item.category}</span>}</span>{!thumbnail && <span className="elastic-number">{String(index + 1).padStart(2, '0')}</span>}</span>
       </button>}
@@ -99,7 +104,7 @@ export default function Experiments({ items = experiments, compact = false, gall
 
   return (
     <>
-      <div className="gallery-guide"><span>{String(items.length).padStart(2, '0')} / {compact ? 'Local projects' : 'The collection'}</span><span>{active ? 'Select a preview to switch' : 'Hover to stretch · Select to unfold'}</span></div>
+      <div className="gallery-guide"><span>{String(items.length).padStart(2, '0')} / {compact ? 'Local projects' : 'The collection'}</span><span><span className="gallery-hint-hover">{active ? 'Select a preview to switch' : 'Hover to stretch · Select to unfold'}</span><span className="gallery-hint-touch">{active ? 'Swipe previews or tap to switch' : 'Tap a card to explore'}</span></span></div>
       <div ref={grid} className={`elastic-gallery stable-gallery compact-gallery ${active ? 'selection-gallery' : ''}`} style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}
         onPointerEnter={rememberHoverZones} onPointerMove={stretch} onPointerLeave={() => setPeek(null)}
         onKeyDown={event => { if (event.key === 'Escape' && selected) { event.preventDefault(); close(); } }}>
