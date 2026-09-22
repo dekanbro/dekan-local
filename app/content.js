@@ -32,13 +32,98 @@ export const sections = [
   },
 ];
 
+// Curated from https://portal.raidguild.org/api/public/modules (2026-09-22).
 export const experiments = [
-  { id: 'sirocco-oasis', title: 'Sirocco Oasis', category: '3D world', tone: 'cyan', description: 'An interactive desert vista with rippleable water, wind-driven palms, and a passing airship. A study in atmosphere and a place to linger.', action: 'Explore the oasis' },
-  { id: 'lunar-republic', title: 'Lunar Republic', category: 'Game', tone: 'ink', description: 'A stylized lunar catapult game with allied cities, freight, upgrades, and a landscape that changes as you play.', action: 'Play Lunar Republic' },
-  { id: 'portal-motion', title: 'Portal Motion', category: 'Motion study', tone: 'lime', description: 'A spark portal with palette and size controls. Hover to reveal the mountain destination on the other side.', action: 'Try the motion study' },
-  { id: 'cosmic-carnival', title: 'Cosmic Carnival', category: 'Arcade game', tone: 'navy', description: 'A twelve-lane alien arcade shooter with sculptural characters, patterned waves, and a psychedelic title reveal.', action: 'Play Cosmic Carnival' },
-  { id: 'module-gallery-study', title: 'Elastic Gallery', category: 'Interface study', tone: 'paper', description: 'The expanding-grid idea behind this little collection. Explore an editorial mosaic with in-place details and an alternative spatial view. The original study uses sample modules.', action: 'Explore the full gallery study' },
-  { id: 'desert-walker', title: 'Desert Walker', category: '3D vignette', tone: 'cyan', description: 'A dieselpunk survey walker in a procedural desert. Orbit the scene and explore its optional ambient motion.', action: 'Meet the walker' },
+  {
+    "id": "desert-walker--the-long-crossing",
+    "title": "Desert Walker — The Long Crossing",
+    "description": "Explore a 3D dieselpunk survey walker in a desert landscape, with orbit controls and optional ambient motion.",
+    "category": "knowledge",
+    "image": "https://portal.raidguild.org/api/media/file/desert-walker-900x506.jpg",
+    "href": "https://portal-artifacts-production.up.railway.app/desert-walker/",
+    "action": "Explore Desert Walker — The Long Crossing"
+  },
+  {
+    "id": "portal-motion",
+    "title": "Portal Motion",
+    "description": "An interactive portal motion study with color palettes and controls for energy, flow speed, size, and elongation. Replay the opening or pause the animation.",
+    "category": "tools",
+    "image": "https://portal.raidguild.org/api/media/file/portal-motion-screenshot-900x641.png",
+    "href": "https://portal-artifacts-production.up.railway.app/portal-motion/",
+    "action": "Explore Portal Motion"
+  },
+  {
+    "id": "field",
+    "title": "FIELD — Interior Verification",
+    "description": "Draw and verify an architectural survey, then descend into a procedural office maze with spatial changes and atmospheric encounters.",
+    "category": "games",
+    "image": "https://portal.raidguild.org/api/media/file/field-social-900x473.png",
+    "href": "https://portal-artifacts-production.up.railway.app/field/",
+    "action": "Explore FIELD — Interior Verification"
+  },
+  {
+    "id": "module-gallery-study",
+    "title": "Module Gallery Study",
+    "description": "Explore a responsive 30-module editorial mosaic with switchable layouts, keyboard navigation, and in-grid detail views.",
+    "category": "tools",
+    "image": "https://portal.raidguild.org/api/media/file/module-gallery-study-900x506.png",
+    "href": "https://portal-artifacts-production.up.railway.app/module-gallery-study/",
+    "action": "Explore Module Gallery Study"
+  },
+  {
+    "id": "sirocco-oasis",
+    "title": "Sirocco — A Desert Reverie",
+    "description": "Explore an interactive desert oasis, ripple the water, operate a traveling water harvester, and watch cargo balloons meet an airship.",
+    "category": "games",
+    "image": "https://portal.raidguild.org/api/media/file/sirocco-social-900x473.png",
+    "href": "https://portal-artifacts-production.up.railway.app/sirocco-oasis/",
+    "action": "Explore Sirocco — A Desert Reverie"
+  },
+  {
+    "id": "web-presence-map",
+    "title": "RaidGuild Web Presence Map",
+    "description": "Explore an interactive constellation connecting RaidGuild’s public site, community world, Portal capabilities, knowledge routes, and specialist offerings.",
+    "category": "knowledge",
+    "image": "https://portal.raidguild.org/api/media/file/web-presence-map-900x506.png",
+    "href": "https://portal-artifacts-production.up.railway.app/web-presence-map/",
+    "action": "Explore RaidGuild Web Presence Map"
+  },
+  {
+    "id": "cosmic-carnival",
+    "title": "Cosmic Carnival",
+    "description": "A pastel alien lane shooter where players defend the carnival rim across twelve lanes.",
+    "category": "games",
+    "image": "https://portal.raidguild.org/api/media/file/cosmic-carnival-module-900x563.png",
+    "href": "https://portal.raidguild.org/modules/cosmic-carnival",
+    "action": "Explore Cosmic Carnival"
+  },
+  {
+    "id": "jev-memory-lab",
+    "title": "JEV / Memory Lab",
+    "description": "Explore a recorded JEV pilot that turns meeting evidence into source-backed actions, decisions, proposals, unresolved items, and verified relationships.",
+    "category": "knowledge",
+    "image": "https://portal.raidguild.org/api/media/file/jev-memory-lab-900x563.png",
+    "href": "https://portal-artifacts-production.up.railway.app/jev-memory-lab/",
+    "action": "Explore JEV / Memory Lab"
+  },
+  {
+    "id": "raidguild-radio",
+    "title": "RaidGuild Radio",
+    "description": "A slow desert cockpit journey with changing skies, ambient controls, and an endless six-song radio playlist.",
+    "category": "games",
+    "image": "https://portal.raidguild.org/api/media/file/raidguild-radio-portal-thumbnail-900x625.png",
+    "href": "https://portal-artifacts-production.up.railway.app/raidguild-radio/",
+    "action": "Explore RaidGuild Radio"
+  },
+  {
+    "id": "proxy-collapse",
+    "title": "RaidGuild Comix",
+    "description": "An interactive Raid Guild comic about proxy collapse: when written signals of commitment become cheap to fake with LLMs.",
+    "category": "knowledge",
+    "image": "https://portal.raidguild.org/api/media/file/proxy-collapse-900x507.jpg",
+    "href": "https://raidguild-comix.up.railway.app/",
+    "action": "Explore RaidGuild Comix"
+  }
 ];
 
 
