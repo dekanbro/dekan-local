@@ -1,10 +1,10 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Dekan — Neighbor, builder, curious human',
-  description: 'Based in Chaffee County, Colorado. Websites, small apps, Web3, AI, and experiments. Local roots, a little further afield.',
+  title: 'Dekan — Websites and practical tools for Chaffee County',
+  description: 'I build websites and practical tools for Chaffee County businesses, from a clearer online presence to smoother everyday work.',
   icons: { icon: '/favicon.svg' },
-  openGraph: { title: 'Dekan — Neighbor, builder, curious human', description: 'Building things for the web, from Chaffee County to a little further afield.', type: 'website' },
+  openGraph: { title: 'Dekan — Websites and practical tools for Chaffee County', description: 'Websites and practical tools for Chaffee County businesses, from a clearer online presence to smoother everyday work.', type: 'website' },
 };
 
 export default function RootLayout({ children }) {

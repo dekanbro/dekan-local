@@ -2,14 +2,33 @@
 export const sections = [
   {
     id: 'local', number: '01', title: 'Around here', label: 'Local & community',
-    description: 'Websites, small apps, and less time spent on the admin. For neighbors and local businesses in Chaffee County.',
+    description: 'Need a clearer website or a smoother way to handle the work behind it? I help Chaffee County businesses make both easier for their customers and teams.',
     links: [
-      { title: 'Websites & apps', description: 'A place for your business. A useful tool. A fix for something that’s stuck.', actions: [{ label: 'Let’s talk websites & apps', href: '#contact' }] },
-      { title: 'Make the everyday easier', description: 'Booking, follow-ups, and the repetitive bits — with AI when it helps.', actions: [{ label: 'Let’s talk about a workflow', href: '#contact' }] },
+      { title: 'Websites & apps', description: 'Make it easy for people to find you, understand what you offer, and take the next step — from a clear website to a small customer-facing tool.', actions: [{ label: 'Let’s talk websites & apps', href: '#contact' }] },
+      { title: 'Make the everyday easier', description: 'Simplify inquiries, follow-ups, and the repeated tasks that slow your day down. I can use AI where it makes the workflow more useful.', actions: [{ label: 'Let’s talk about a workflow', href: '#contact' }] },
     ],
   },
   {
-    id: 'web3-ai', number: '02', title: 'Further out', label: 'Networks & AI',
+    id: 'projects', number: '02', title: 'Highlighted work', label: 'Client work & communities',
+    description: 'Building software is part of it. Building the group that can keep it useful is the other part.',
+    links: [
+      { title: 'Ingram BookBuilder', role: 'Client work', description: 'Client work on IngramSpark’s book-building tool, which helps authors turn a manuscript into a finished book — with cover design, page layouts, and files for print and ebooks.', screenshots: [
+        { src: '/highlighted-work/bookbuilder-interior-editor.png', width: 2298, height: 1100, label: 'Interior editor', alt: 'BookBuilder chapter editor beside a live book page preview' },
+        { src: '/highlighted-work/bookbuilder-interior-structure.png', width: 1358, height: 1494, label: 'Book structure', alt: 'BookBuilder interior design screen with front text and chapter controls' },
+        { src: '/highlighted-work/bookbuilder-cover-editor.png', width: 797, height: 592, label: 'Cover editor', alt: 'BookBuilder cover editor with layers and a colorful cover preview' },
+      ], actions: [{ label: 'See the book-building tool', href: 'https://www.ingramspark.com/design-a-book' }] },
+      { title: 'DAOhaus', role: 'Founder · Smart contracts & community', description: 'I wrote governance smart contracts for groups managing a shared treasury, and built the group that maintained the open-source software around them. We also built tools for coordination and communication.', screenshots: [
+        { src: '/highlighted-work/daohaus-proposals.png', width: 1882, height: 1001, label: 'Proposals', alt: 'DAOhaus proposal list for the RaidGuild community, showing voting results' },
+        { src: '/highlighted-work/daohaus-members.png', width: 1882, height: 1001, label: 'Members', alt: 'DAOhaus member directory showing voting power and activity' },
+        { src: '/highlighted-work/daohaus-safes.png', width: 1882, height: 1001, label: 'Safes', alt: 'DAOhaus treasury safes showing community assets and balances' },
+      ], screenshotCaption: 'DAOhaus tools used by the RaidGuild community.', actions: [{ label: 'Explore DAOhaus', href: 'https://daohaus.club' }, { label: 'GitHub', href: 'https://github.com/HausDAO' }] },
+      { title: 'Odyssy', role: 'Founder · Development agency', description: 'I started Odyssy, a development agency bringing design and software together to build products for clients. Part of my work building both useful software and the teams behind it.', actions: [{ label: 'Visit Odyssy', href: 'https://www.odyssy.io/' }] },
+      { title: 'MetaCartel', role: 'Community & microgrants', description: 'An Ethereum community supporting application builders through microgrants. Part of my work in helping small teams get ideas off the ground.', actions: [{ label: 'Explore MetaCartel', href: 'https://www.metacartel.org' }] },
+    ],
+  },
+  { id: 'contact', number: '03', title: 'Let’s talk', label: 'Contact' },
+  {
+    id: 'web3-ai', number: '04', title: 'Further out', label: 'Networks & AI',
     description: 'The same curiosity, on a wider scale. Builder-owned communities and tools that help people work together.',
     links: [
       { title: 'RaidGuild', role: 'Founding member', description: 'A builder-owned business network. We work together across software, design, and community — increasingly with AI woven into how we build.', actions: [{ label: 'Visit RaidGuild', href: 'https://raidguild.org' }, { label: 'GitHub', href: 'https://github.com/raid-guild' }] },
@@ -18,15 +37,7 @@ export const sections = [
     ],
   },
   {
-    id: 'projects', number: '03', title: 'Highlighted work', label: 'Open source & coordination',
-    description: 'Building software is part of it. Building the group that can keep it useful is the other part.',
-    links: [
-      { title: 'DAOhaus', role: 'Founder · Smart contracts & community', description: 'I wrote governance smart contracts for groups managing a shared treasury, and built the group that maintained the open-source software around them. We also built tools for coordination and communication.', actions: [{ label: 'Explore DAOhaus', href: 'https://daohaus.club' }, { label: 'GitHub', href: 'https://github.com/HausDAO' }] },
-      { title: 'MetaCartel', role: 'Community & microgrants', description: 'An Ethereum community supporting application builders through microgrants. Part of my work in helping small teams get ideas off the ground.', actions: [{ label: 'Explore MetaCartel', href: 'https://www.metacartel.org' }] },
-    ],
-  },
-  {
-    id: 'experiments', number: '04', title: 'Experiments', label: 'A little room to play',
+    id: 'experiments', number: '05', title: 'Experiments', label: 'A little room to play',
     description: '3D worlds, games, motion, and interface studies from my Portal workshop. Pick a tile to take a closer look.',
     links: [],
   },
@@ -137,7 +148,7 @@ export const experiments = [
 
 
 export const localProjects = [
-  { id: 'mays-friend', title: 'May’s Friend', category: 'Website concept', image: '/local-projects/mays-friend.png', href: 'https://mays-friend-production.up.railway.app/', description: 'A website concept for a neighborhood wine bar in Poncha Springs, bringing together the atmosphere, opening updates, events, and a place for the menu and wine list.', action: 'Explore the website concept' },
-  { id: 'fading-west', title: 'Fading West', category: 'Floorplan demo', image: '/local-projects/fading-west.png', href: 'https://floorplan-viewer-production.up.railway.app/', description: 'An interactive floorplan demo based on Fading West’s published plans. Explore layouts in 3D, switch floors, and see how the spaces fit together.', action: 'Explore the demo' },
-  { id: 'cunningham', title: 'Cunningham Custom Builders', category: 'Website concept', image: '/local-projects/cunningham.png', href: 'https://cunningham-custom-builders.up.railway.app/', description: 'A website concept that puts the crew, their craftsmanship, and local projects up front — with a clear path to starting a conversation.', action: 'Explore the website concept' },
+  { id: 'mays-friend', title: 'May’s Friend', category: 'Website concept', image: '/local-projects/mays-friend.png', href: 'https://mays-friend-production.up.railway.app/', summary: 'Help neighbors find the menu, events, and latest updates.', description: 'A website concept for a neighborhood wine bar in Poncha Springs, bringing together the atmosphere, opening updates, events, and a place for the menu and wine list.', action: 'Explore the website concept' },
+  { id: 'fading-west', title: 'Fading West', category: 'Floorplan demo', image: '/local-projects/fading-west.png', href: 'https://floorplan-viewer-production.up.railway.app/', summary: 'Make floorplans easier to understand before a visit.', description: 'An interactive floorplan demo based on Fading West’s published plans. Explore layouts in 3D, switch floors, and see how the spaces fit together.', action: 'Explore the demo' },
+  { id: 'cunningham', title: 'Cunningham Custom Builders', category: 'Website concept', image: '/local-projects/cunningham.png', href: 'https://cunningham-custom-builders.up.railway.app/', summary: 'Show the crew’s work and make inquiries easier.', description: 'A website concept that puts the crew, their craftsmanship, and local projects up front — with a clear path to starting a conversation.', action: 'Explore the website concept' },
 ];

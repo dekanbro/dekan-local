@@ -98,6 +98,7 @@ export default function Experiments({ items = experiments, compact = false, gall
       </div> : <button type="button" className="elastic-trigger" aria-expanded="false" aria-label={`${thumbnail ? 'View' : 'Unfold'} ${item.title}: ${item.category}`} onFocus={() => { if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setPeek(item.id); }} onBlur={() => setPeek(null)} onClick={() => open(item.id)}>
         <span className="elastic-visual"><img src={screenshot} alt="" width="1280" height="720" loading="lazy" />{!thumbnail && <span className="elastic-open" aria-hidden="true">+</span>}</span>
         <span className="elastic-caption"><span><span className="elastic-title">{item.title}</span>{!thumbnail && <span className="elastic-category">{item.category}</span>}</span>{!thumbnail && <span className="elastic-number">{String(index + 1).padStart(2, '0')}</span>}</span>
+        {compact && !thumbnail && <span className="elastic-summary">{item.summary}</span>}
       </button>}
     </article>;
   }
