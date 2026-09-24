@@ -48,7 +48,7 @@ export default function Home() {
             : <DirectorySection key={section.id} section={section} />)}
         </div>
       </main>
-      <footer><span>Dekan · Made with curiosity.</span><a href="#contact">dekan@raidguild.org</a><a href="#main">Back to top ↑</a></footer>
+      <footer><span>Dekan · Made with curiosity.</span><a href="#contact">dekan@raidguild.org</a><nav className="footer-social" aria-label="Social profiles"><a href="https://www.linkedin.com/in/dekan-brown-b96a443b3/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/DekanBro" target="_blank" rel="noopener noreferrer">X</a></nav><a href="#main">Back to top ↑</a></footer>
     </>
   );
 }

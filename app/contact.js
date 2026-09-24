@@ -31,6 +31,6 @@ export default function Contact() {
       <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send a message'} <span aria-hidden="true">↗</span></button>
       <p className="contact-status" role="status">{status === 'sent' ? 'Thanks! Your message is on its way to my inbox.' : status === 'error' ? 'That didn’t go through. Please try again or email me directly below.' : ''}</p>
     </form>
-    <p className="contact-direct">Prefer email? <a href="mailto:dekan@raidguild.org">dekan@raidguild.org</a></p>
+    <p className="contact-direct">Prefer email? <a href="mailto:dekan@raidguild.org">dekan@raidguild.org</a><span className="contact-social">Or connect on <a href="https://www.linkedin.com/in/dekan-brown-b96a443b3/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://x.com/DekanBro" target="_blank" rel="noopener noreferrer">X</a></span></p>
   </section>;
 }
