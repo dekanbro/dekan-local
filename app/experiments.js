@@ -91,7 +91,7 @@ export default function Experiments({ items = experiments, compact = false, gall
       className={`elastic-card ${!expanded && peek === item.id ? 'is-peek' : ''} ${expanded ? 'is-expanded' : ''} ${thumbnail ? 'is-thumbnail' : ''}`}>
       {expanded ? <div className="elastic-detail" id={`${galleryId}-${item.id}`}>
         <button ref={closeButton} type="button" className="gallery-back" aria-expanded="true" onClick={close}>← {compact ? 'All local projects' : 'Back to the collection'}<span aria-hidden="true">×</span></button>
-        <img className="elastic-detail-image" src={screenshot} alt={`Screenshot of ${item.title}`} width="1280" height="720" />
+        <img className="elastic-detail-image" src={screenshot} alt={item.imageAlt || `Screenshot of ${item.title}`} width="1280" height="720" />
         <div className="elastic-detail-copy"><p className="work-role">{String(index + 1).padStart(2, '0')} / {item.category}</p><h3>{item.title}</h3><p>{item.description}</p>
           <a href={item.href || `${origin}/${item.id}/`} target="_blank" rel="noopener noreferrer">{item.action} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a><span className="experiment-destination">Opens in a new tab</span>
         </div>
