@@ -1,10 +1,21 @@
 import './globals.css';
+import { siteDescription, siteTitle, siteUrl } from './site';
 
 export const metadata = {
-  title: 'Dekan — Websites and practical tools for Chaffee County',
-  description: 'I build websites and practical tools for Chaffee County businesses, from a clearer online presence to smoother everyday work.',
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  alternates: { canonical: '/' },
   icons: { icon: '/favicon.svg' },
-  openGraph: { title: 'Dekan — Websites and practical tools for Chaffee County', description: 'Websites and practical tools for Chaffee County businesses, from a clearer online presence to smoother everyday work.', type: 'website' },
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    url: siteUrl,
+    siteName: 'Dekan Brown',
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', title: siteTitle, description: siteDescription },
 };
 
 export default function RootLayout({ children }) {

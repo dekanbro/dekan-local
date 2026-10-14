@@ -43,7 +43,7 @@ export const sections = [
   },
 ];
 
-// Curated from https://portal.raidguild.org/api/public/modules (2026-09-22).
+// Curated from https://portal.raidguild.org/api/public/modules (2026-10-14).
 export const experiments = [
   {
     "id": "desert-walker--the-long-crossing",
@@ -143,6 +143,42 @@ export const experiments = [
     href: 'https://portal-artifacts-production.up.railway.app/lunar-republic/',
     description: 'A stylized lunar catapult game with allied cities, freight, upgrades, and a landscape that changes as you play.',
     action: 'Play Lunar Republic',
+  },
+  {
+    id: 'ink-flight',
+    title: 'Ink / Flight — My Head Spins',
+    description: 'An interactive ink-wash music study with a murmuration, animated birds, and a hand-drawn country road.',
+    category: 'games',
+    image: 'https://portal.raidguild.org/api/media/file/ink-flight-social-v1-900x473.jpg',
+    href: 'https://portal-artifacts-production.up.railway.app/ink-flight/',
+    action: 'Explore Ink / Flight',
+  },
+  {
+    id: 'neon-drop',
+    title: 'Neon Drop',
+    description: 'Drop bouncing balls into a rotating neon prize deck, build your arcade roguelite, and collect spectacular cosmetic effects in this RaidGuild game.',
+    category: 'games',
+    image: 'https://portal.raidguild.org/api/media/file/neon-drop-social-v1-900x473.png',
+    href: 'https://portal.raidguild.org/modules/neon-drop',
+    action: 'Play Neon Drop',
+  },
+  {
+    id: 'raid-survivor',
+    title: 'Raid Survivor',
+    description: 'Choose a champion, survive the vault’s hordes, and build powerful weapon combinations in this single-player RaidGuild arcade shooter.',
+    category: 'games',
+    image: 'https://portal.raidguild.org/api/media/file/raid-survivor-social-v1-900x473.png',
+    href: 'https://portal.raidguild.org/modules/raid-survivor',
+    action: 'Play Raid Survivor',
+  },
+  {
+    "id": "sand-drop",
+    "title": "Sand Drop",
+    "description": "An interactive falling-sand material lab for combining sand, water, fire, plants, lava, acid, and other elements.",
+    "category": "games",
+    "image": "https://portal.raidguild.org/api/media/file/sand-drop-900x563.png",
+    "href": "https://portal-artifacts-production.up.railway.app/powder-study/",
+    "action": "Explore Sand Drop"
   },
 ];
 
