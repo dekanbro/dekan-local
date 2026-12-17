@@ -12,17 +12,13 @@
 .caption { position: absolute; inset: auto 0 0; z-index: 1; display: block; padding: 27px 12px 11px; color: var(--paper); background: linear-gradient(transparent, rgba(5,27,28,.95) 45%); }
 .caption strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font: 700 1rem/1.12 'Afacad Flux', sans-serif; overflow-wrap: anywhere; }
 .caption small { display: block; margin-top: 3px; font: .7rem/1.25 Ubuntu, sans-serif; }
-.number { position: absolute; right: 12px; bottom: 12px; font-size: .65rem; }
 .card[data-peek='true'] button::after { box-shadow: inset 0 0 0 3px var(--ink); }
 .card button[aria-expanded='true']::after { box-shadow: inset 0 0 0 4px var(--coral); }
 .card button:focus-visible { outline: none; }
 .card button:focus-visible::after { box-shadow: inset 0 0 0 4px var(--coral); }
 .card[data-peek='true'] { z-index: 1; }
 .detail { position: sticky; top: 24px; min-width: 0; padding: 16px; border: 1px solid var(--line); background: #f7f3e8; scroll-margin-top: 18px; }
-.empty { min-height: 270px; display: flex; flex-direction: column; justify-content: center; }
-.empty > span { font-size: 2.5rem; color: #52635b; }
-.empty h3 { margin: 12px 0; font-size: 1.65rem; }
-.empty p { margin: 0; color: #415953; font-size: .9rem; }
+.empty { margin: 0; color: #415953; font-size: .9rem; }
 .back { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 0 12px; border: 0; color: var(--ink); background: transparent; font: inherit; font-size: .83rem; text-align: left; cursor: pointer; }
 .back span { font-size: 1.35rem; }
 .detailImage { display: block; width: 100%; height: auto; max-height: 250px; object-fit: cover; object-position: top center; }
@@ -37,12 +33,18 @@
 .footnote { margin: 18px 0 0; color: #415953; font-size: .875rem; }
 .footnote a { text-decoration: underline; text-underline-offset: 3px; }
 
-/* The local gallery lives in the second column of the opening section. */
+/* Keep the local projects in one compact row on wide screens. */
 .compact .layout { grid-template-columns: minmax(0, 1fr); }
 .compact .detail { grid-row: 1; position: static; }
 .compact .detail:not(.hasSelection) { display: none; }
 .compact .card button { height: 175px; }
 .compact .caption small { max-width: 95%; }
+@media (min-width: 801px) {
+  .compact .detail.hasSelection { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; }
+  .compact .back { grid-column: 1 / -1; }
+  .compact .detailCopy { padding-top: 0; }
+  .compact .detailImage { object-fit: contain; background: var(--teal); }
+}
 
 @media (max-width: 800px) {
   .layout { grid-template-columns: minmax(0, 1fr); }

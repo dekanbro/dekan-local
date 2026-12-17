@@ -29,7 +29,9 @@ export default function Experiments({ items = experiments, compact = false, gall
       if (Math.abs(width - lastWidth) < 1) return;
       lastWidth = width;
       const phone = window.matchMedia('(max-width: 700px)').matches;
-      setColumns(phone ? 1 : compact ? Math.max(1, Math.floor(width / 200)) : Math.max(2, Math.floor(width / 190)));
+      setColumns(phone ? 1 : compact
+        ? Math.max(1, Math.min(4, Math.floor(width / 200)))
+        : Math.max(2, Math.floor(width / 190)));
       zones.current = [];
       setPeek(null);
     });
@@ -100,7 +102,6 @@ export default function Experiments({ items = experiments, compact = false, gall
     if (event.key === 'Escape' && selected) { event.preventDefault(); select(null); }
   }}>
     <div className={styles.guide}>
-      <span>{String(items.length).padStart(2, '0')} / {compact ? 'Local projects' : 'The collection'}</span>
       <span>{active ? 'Select a preview to switch' : 'Select a tile to unfold'}</span>
     </div>
     <div className={styles.layout}>
@@ -114,15 +115,14 @@ export default function Experiments({ items = experiments, compact = false, gall
         }}>
         {rows.map((row, rowIndex) => <div key={rowIndex} data-gallery-row className={styles.row}
           style={{ gridTemplateColumns: Array.from({ length: columns }, (_, index) => row[index]?.id === peek ? 'minmax(0, 1.5fr)' : 'minmax(0, 1fr)').join(' ') }}>
-          {row.map((item, columnIndex) => {
-            const index = rowIndex * columns + columnIndex;
+          {row.map(item => {
             const screenshot = item.image || `/experiments/${item.id}.png`;
             return <article key={item.id} data-gallery-id={item.id} data-peek={peek === item.id} className={styles.card}>
               <button type="button" aria-expanded={selected === item.id} aria-controls={galleryId}
                 aria-label={`View ${item.title}. ${item.category}. ${item.summary || item.description}`}
                 onClick={() => select(item.id)} onFocus={() => setPeek(item.id)} onBlur={() => setPeek(null)}>
                 <span className={styles.visual}><img src={screenshot} alt="" width="1280" height="720" loading="lazy"/><span className={styles.open} aria-hidden="true">+</span></span>
-                <span className={styles.caption}><strong>{item.title}</strong><small>{compact ? item.summary || item.category : item.category}</small><span className={styles.number}>{String(index + 1).padStart(2, '0')}</span></span>
+                <span className={styles.caption}><strong>{item.title}</strong><small>{compact ? item.summary || item.category : item.category}</small></span>
               </button>
             </article>;
           })}
@@ -133,13 +133,13 @@ export default function Experiments({ items = experiments, compact = false, gall
           <button ref={closeButton} type="button" className={styles.back} onClick={() => select(null)}>← {compact ? 'All local projects' : 'Back to the collection'} <span aria-hidden="true">×</span></button>
           <img className={styles.detailImage} src={active.image || `/experiments/${active.id}.png`} alt={active.imageAlt || `Screenshot of ${active.title}`} width="1280" height="720" />
           <div className={styles.detailCopy}>
-            <p className={styles.role}>{String(items.findIndex(item => item.id === active.id) + 1).padStart(2, '0')} / {active.category}</p>
+            <p className={styles.role}>{active.category}</p>
             <h3>{active.title}</h3>
             <p>{active.description}</p>
             <a href={active.href || `${origin}/${active.id}/`} target="_blank" rel="noopener noreferrer">{active.action} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
             <span className={styles.destination}>Opens in a new tab</span>
           </div>
-        </> : <div className={styles.empty}><span aria-hidden="true">↖</span><h3>Follow your curiosity.</h3><p>Select a card to see more, then open the project in a new tab.</p></div>}
+        </> : <p className={styles.empty}>Select a project to see its description and link.</p>}
       </aside>
     </div>
     {!compact && <p className={styles.footnote}>Built as modules for the RaidGuild Portal. <a href="https://github.com/raid-guild/portal-artifacts" target="_blank" rel="noopener noreferrer">Browse the source ↗</a></p>}

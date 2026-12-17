@@ -1,3 +1,3 @@
 export const siteUrl = 'https://dekan.raidguild.org';
-export const siteTitle = 'Dekan Brown — Websites & Apps in Chaffee County';
-export const siteDescription = 'Dekan Brown builds websites, apps, and practical AI tools for businesses in Chaffee County, Colorado. Explore local concepts, client work, and experiments.';
+export const siteTitle = 'Dekan Brown — Infrastructure, AI & Games';
+export const siteDescription = 'Dekan Brown builds AI infrastructure, browser games, and software for people who work together. Explore recent projects and work from Chaffee County, Colorado.';
